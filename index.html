@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Text Analyzer</title>
+
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/variables.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/reset.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/base.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/header.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/footer.css">
+    <link rel="stylesheet" href="../i18n-layout-template/src/style/template/responsive.css">
+
+    <!-- Analyzer-specific CSS -->
+    <link rel="stylesheet" href="src/style/analyzer/analyzer.css">
+
+    <!-- Template JavaScript -->
+    <script defer src="../i18n-layout-template/src/script/template/i18n.js"></script>
+    <script defer src="../i18n-layout-template/src/script/template/theme.js"></script>
+    <script defer src="../i18n-layout-template/src/script/template/responsive.js"></script>
+    <script defer src="../i18n-layout-template/src/script/template/main.js"></script>
+
+    <!-- Analyzer JavaScript -->
+    <script defer src="src/script/analyzer/text-analyzer.js"></script>
+    <script defer src="src/script/analyzer/main.js"></script>
+</head>
+
+<body>
+    <!-- Header Component -->
+    <header class="template-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <h1 class="logo" data-i18n="site_title">Text Analyzer</h1>
+            </div>
+
+            <nav class="header-nav">
+                <div class="nav-controls">
+                    <!-- Language Switcher -->
+                    <div class="language-controls">
+                        <select class="language-select" id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="ru">Русский</option>
+                        </select>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle" data-i18n="theme_toggle" title="Toggle theme">
+                        🌙
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="template-main">
+        <div class="main-container">
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2 data-i18n="app_title">Text Analyzer</h2>
+                <p data-i18n="app_description">Analyze your text in real-time. Get instant word count, character count with and without spaces, and more detailed statistics.</p>
+            </section>
+
+            <!-- Text Input Area -->
+            <section class="analyzer-input">
+                <div class="input-container">
+                    <label for="textInput" class="input-label" data-i18n="enter_text">Enter your text</label>
+                    <textarea 
+                        id="textInput" 
+                        class="input-textarea"
+                        placeholder="Type or paste your text here..."
+                        data-i18n-placeholder="text_placeholder"
+                    ></textarea>
+                </div>
+            </section>
+
+            <!-- Statistics Display -->
+            <section class="analyzer-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="wordCount">0</div>
+                        <div class="stat-label" data-i18n="word_count">Word count</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="charCountWithSpaces">0</div>
+                        <div class="stat-label" data-i18n="char_count_with_spaces">Character count with spaces</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="charCountWithoutSpaces">0</div>
+                        <div class="stat-label" data-i18n="char_count_without_spaces">Character count without spaces</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional Statistics -->
+            <section class="analyzer-details">
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <div class="detail-value" id="lineCount">0</div>
+                        <div class="detail-label" data-i18n="line_count">Lines</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-value" id="paragraphCount">0</div>
+                        <div class="detail-label" data-i18n="paragraph_count">Paragraphs</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-value" id="sentenceCount">0</div>
+                        <div class="detail-label" data-i18n="sentence_count">Sentences</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-value" id="avgWordLength">0</div>
+                        <div class="detail-label" data-i18n="avg_word_length">Avg word length</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="template-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-i18n="footer_about">About This Project</h4>
+                    <p data-i18n="footer_description">A real-time text analyzer built with the i18n Layout Template. Get instant statistics about your text including word count, character count, and more.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 data-i18n="footer_author">Author</h4>
+                    <p data-i18n="footer_built_by">Built by Kilo Code</p>
+                    <p>
+                        <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 data-i18n="footer_links">Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-i18n="footer_reviews">Reviews</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_history">Project History</a></li>
+                        <li><a href="#" class="footer-link" data-i18n="footer_docs">Documentation</a></li>
+                        <li><a href="../i18n-layout-template/" class="footer-link" data-i18n="footer_template">Layout Template</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">© 2024 Text Analyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html> 

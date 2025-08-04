@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .debug-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .debug-button:hover {
+            background: #0056b3;
+        }
+        .debug-button.success {
+            background: #28a745;
+        }
+        .debug-button.error {
+            background: #dc3545;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text Analyzer Debug Console</h1>
+    
+    <div class="debug-section">
+        <h2>Template System Status</h2>
+        <button class="debug-button" onclick="checkTemplateSystems()">Check Template Systems</button>
+        <button class="debug-button" onclick="checkI18n()">Check i18n System</button>
+        <button class="debug-button" onclick="checkTheme()">Check Theme System</button>
+        <button class="debug-button" onclick="checkResponsive()">Check Responsive System</button>
+        <div id="template-status" class="result"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Text Analyzer Status</h2>
+        <button class="debug-button" onclick="checkTextAnalyzer()">Check Text Analyzer</button>
+        <button class="debug-button" onclick="testTextAnalyzer()">Test Text Analyzer</button>
+        <div id="analyzer-status" class="result"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Language & Theme Testing</h2>
+        <button class="debug-button" onclick="testLanguageChange()">Test Language Change</button>
+        <button class="debug-button" onclick="testThemeChange()">Test Theme Change</button>
+        <button class="debug-button" onclick="testPlaceholder()">Test Placeholder Update</button>
+        <div id="i18n-status" class="result"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Console Log</h2>
+        <button class="debug-button" onclick="clearLog()">Clear Log</button>
+        <div id="console-log" class="result" style="max-height: 300px; overflow-y: auto;"></div>
+    </div>
+
+    <script>
+        // Capture console logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        function addToLog(level, ...args) {
+            const logDiv = document.getElementById('console-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const message = args.map(arg => 
+                typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+            ).join(' ');
+            
+            logDiv.textContent += `[${timestamp}] ${level.toUpperCase()}: ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        console.log = (...args) => {
+            originalLog.apply(console, args);
+            addToLog('log', ...args);
+        };
+        
+        console.error = (...args) => {
+            originalError.apply(console, args);
+            addToLog('error', ...args);
+        };
+        
+        console.warn = (...args) => {
+            originalWarn.apply(console, args);
+            addToLog('warn', ...args);
+        };
+
+        function checkTemplateSystems() {
+            const statusDiv = document.getElementById('template-status');
+            const systems = {
+                'layoutTemplate': window.layoutTemplate,
+                'i18nManager': window.i18nManager,
+                'themeManager': window.themeManager,
+                'responsiveManager': window.responsiveManager
+            };
+            
+            let status = 'Template Systems Status:\n';
+            let allGood = true;
+            
+            for (const [name, system] of Object.entries(systems)) {
+                if (system) {
+                    status += `✅ ${name}: Available\n`;
+                    if (system.isInitialized !== undefined) {
+                        status += `   - Initialized: ${system.isInitialized}\n`;
+                    }
+                } else {
+                    status += `❌ ${name}: Not available\n`;
+                    allGood = false;
+                }
+            }
+            
+            statusDiv.textContent = status;
+            statusDiv.className = allGood ? 'result status success' : 'result status error';
+        }
+
+        function checkI18n() {
+            const statusDiv = document.getElementById('template-status');
+            if (!window.i18nManager) {
+                statusDiv.textContent = '❌ i18nManager not available';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const currentLang = window.i18nManager.getCurrentLanguage();
+            const translations = window.i18nManager.getCurrentTranslations();
+            const supported = window.i18nManager.getSupportedLanguages();
+            
+            let status = `i18n System Status:\n`;
+            status += `✅ Current Language: ${currentLang}\n`;
+            status += `✅ Supported Languages: ${supported.join(', ')}\n`;
+            status += `✅ Translations Loaded: ${Object.keys(translations || {}).length} keys\n`;
+            
+            if (translations) {
+                status += `\nSample Translations:\n`;
+                const sampleKeys = Object.keys(translations).slice(0, 5);
+                sampleKeys.forEach(key => {
+                    status += `  ${key}: "${translations[key]}"\n`;
+                });
+            }
+            
+            statusDiv.textContent = status;
+            statusDiv.className = 'result status success';
+        }
+
+        function checkTheme() {
+            const statusDiv = document.getElementById('template-status');
+            if (!window.themeManager) {
+                statusDiv.textContent = '❌ themeManager not available';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const currentTheme = window.themeManager.getCurrentTheme();
+            const available = window.themeManager.getAvailableThemes();
+            const hasPreference = window.themeManager.hasUserPreference();
+            
+            let status = `Theme System Status:\n`;
+            status += `✅ Current Theme: ${currentTheme}\n`;
+            status += `✅ Available Themes: ${available.join(', ')}\n`;
+            status += `✅ User Preference Set: ${hasPreference}\n`;
+            
+            statusDiv.textContent = status;
+            statusDiv.className = 'result status success';
+        }
+
+        function checkResponsive() {
+            const statusDiv = document.getElementById('template-status');
+            if (!window.responsiveManager) {
+                statusDiv.textContent = '❌ responsiveManager not available';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const breakpoint = window.responsiveManager.getCurrentBreakpoint();
+            const deviceInfo = window.responsiveManager.getDeviceInfo();
+            
+            let status = `Responsive System Status:\n`;
+            status += `✅ Current Breakpoint: ${breakpoint}\n`;
+            status += `✅ Device Info: ${JSON.stringify(deviceInfo, null, 2)}\n`;
+            
+            statusDiv.textContent = status;
+            statusDiv.className = 'result status success';
+        }
+
+        function checkTextAnalyzer() {
+            const statusDiv = document.getElementById('analyzer-status');
+            const analyzer = window.textAnalyzer;
+            const app = window.TextAnalyzerApp;
+            
+            let status = 'Text Analyzer Status:\n';
+            
+            if (analyzer) {
+                status += `✅ TextAnalyzer Instance: Available\n`;
+                status += `  - Textarea: ${analyzer.textarea ? 'Found' : 'Missing'}\n`;
+                status += `  - Elements: ${Object.keys(analyzer).filter(k => k.includes('Element')).length} found\n`;
+            } else {
+                status += `❌ TextAnalyzer Instance: Not available\n`;
+            }
+            
+            if (app) {
+                status += `✅ TextAnalyzerApp API: Available\n`;
+                const stats = app.getStatistics();
+                status += `  - Current Stats: ${JSON.stringify(stats, null, 2)}\n`;
+            } else {
+                status += `❌ TextAnalyzerApp API: Not available\n`;
+            }
+            
+            statusDiv.textContent = status;
+            statusDiv.className = (analyzer && app) ? 'result status success' : 'result status error';
+        }
+
+        function testTextAnalyzer() {
+            const statusDiv = document.getElementById('analyzer-status');
+            if (!window.TextAnalyzerApp) {
+                statusDiv.textContent = '❌ TextAnalyzerApp not available for testing';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            try {
+                const testText = "This is a test text. It has multiple sentences and should provide good statistics.";
+                window.TextAnalyzerApp.setText(testText);
+                
+                setTimeout(() => {
+                    const stats = window.TextAnalyzerApp.getStatistics();
+                    let status = 'Text Analyzer Test Results:\n';
+                    status += `✅ Test Text Set: "${testText}"\n`;
+                    status += `✅ Statistics: ${JSON.stringify(stats, null, 2)}\n`;
+                    
+                    statusDiv.textContent = status;
+                    statusDiv.className = 'result status success';
+                }, 100);
+            } catch (error) {
+                statusDiv.textContent = `❌ Test failed: ${error.message}`;
+                statusDiv.className = 'result status error';
+            }
+        }
+
+        function testLanguageChange() {
+            const statusDiv = document.getElementById('i18n-status');
+            if (!window.i18nManager) {
+                statusDiv.textContent = '❌ i18nManager not available';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const currentLang = window.i18nManager.getCurrentLanguage();
+            const supported = window.i18nManager.getSupportedLanguages();
+            const nextLang = supported[(supported.indexOf(currentLang) + 1) % supported.length];
+            
+            try {
+                window.i18nManager.setLanguage(nextLang);
+                
+                setTimeout(() => {
+                    const newLang = window.i18nManager.getCurrentLanguage();
+                    const translations = window.i18nManager.getCurrentTranslations();
+                    
+                    let status = 'Language Change Test Results:\n';
+                    status += `✅ Changed from: ${currentLang} to ${newLang}\n`;
+                    status += `✅ New translations loaded: ${Object.keys(translations || {}).length} keys\n`;
+                    
+                    statusDiv.textContent = status;
+                    statusDiv.className = 'result status success';
+                }, 100);
+            } catch (error) {
+                statusDiv.textContent = `❌ Language change failed: ${error.message}`;
+                statusDiv.className = 'result status error';
+            }
+        }
+
+        function testThemeChange() {
+            const statusDiv = document.getElementById('i18n-status');
+            if (!window.themeManager) {
+                statusDiv.textContent = '❌ themeManager not available';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const currentTheme = window.themeManager.getCurrentTheme();
+            
+            try {
+                window.themeManager.toggleTheme();
+                
+                setTimeout(() => {
+                    const newTheme = window.themeManager.getCurrentTheme();
+                    
+                    let status = 'Theme Change Test Results:\n';
+                    status += `✅ Changed from: ${currentTheme} to ${newTheme}\n`;
+                    status += `✅ Document theme attribute: ${document.documentElement.getAttribute('data-theme')}\n`;
+                    
+                    statusDiv.textContent = status;
+                    statusDiv.className = 'result status success';
+                }, 100);
+            } catch (error) {
+                statusDiv.textContent = `❌ Theme change failed: ${error.message}`;
+                statusDiv.className = 'result status error';
+            }
+        }
+
+        function testPlaceholder() {
+            const statusDiv = document.getElementById('i18n-status');
+            const textarea = document.getElementById('textInput');
+            
+            if (!textarea) {
+                statusDiv.textContent = '❌ Textarea not found';
+                statusDiv.className = 'result status error';
+                return;
+            }
+            
+            const currentPlaceholder = textarea.placeholder;
+            let status = 'Placeholder Test Results:\n';
+            status += `✅ Current placeholder: "${currentPlaceholder}"\n`;
+            
+            if (window.textAnalyzer && window.textAnalyzer.updatePlaceholder) {
+                try {
+                    window.textAnalyzer.updatePlaceholder();
+                    const newPlaceholder = textarea.placeholder;
+                    status += `✅ Updated placeholder: "${newPlaceholder}"\n`;
+                    statusDiv.className = 'result status success';
+                } catch (error) {
+                    status += `❌ Placeholder update failed: ${error.message}\n`;
+                    statusDiv.className = 'result status error';
+                }
+            } else {
+                status += `⚠️ TextAnalyzer updatePlaceholder method not available\n`;
+                statusDiv.className = 'result status warning';
+            }
+            
+            statusDiv.textContent = status;
+        }
+
+        function clearLog() {
+            document.getElementById('console-log').textContent = '';
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkTemplateSystems();
+                checkTextAnalyzer();
+            }, 1000);
+        });
+    </script>
+</body>
+</html> 

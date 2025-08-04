@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Path Test</title>
+</head>
+<body>
+    <h1>Template Path Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        async function testPath(path, description) {
+            try {
+                const response = await fetch(path);
+                if (response.ok) {
+                    results.innerHTML += `<p style="color: green;">✅ ${description}: ${path} - OK</p>`;
+                    return true;
+                } else {
+                    results.innerHTML += `<p style="color: red;">❌ ${description}: ${path} - ${response.status} ${response.statusText}</p>`;
+                    return false;
+                }
+            } catch (error) {
+                results.innerHTML += `<p style="color: red;">❌ ${description}: ${path} - ${error.message}</p>`;
+                return false;
+            }
+        }
+
+        async function runTests() {
+            results.innerHTML = '<h2>Testing Template File Paths:</h2>';
+            
+            const tests = [
+                ['../i18n-layout-template/src/script/template/i18n.js', 'i18n.js'],
+                ['../i18n-layout-template/src/script/template/theme.js', 'theme.js'],
+                ['../i18n-layout-template/src/script/template/responsive.js', 'responsive.js'],
+                ['../i18n-layout-template/src/script/template/main.js', 'main.js'],
+                ['../i18n-layout-template/src/style/template/variables.css', 'variables.css'],
+                ['../i18n-layout-template/src/style/template/base.css', 'base.css'],
+                ['src/script/analyzer/text-analyzer.js', 'text-analyzer.js'],
+                ['src/script/analyzer/main.js', 'main.js'],
+                ['src/style/analyzer/analyzer.css', 'analyzer.css']
+            ];
+
+            for (const [path, description] of tests) {
+                await testPath(path, description);
+            }
+        }
+
+        runTests();
+    </script>
+</body>
+</html> 

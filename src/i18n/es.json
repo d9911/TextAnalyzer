@@ -1,0 +1,37 @@
+{
+    "page_title": "Analizador de Texto",
+    "site_title": "Analizador de Texto",
+    "theme_toggle": "Cambiar tema",
+    
+    "app_title": "Analizador de Texto",
+    "app_description": "Analiza tu texto en tiempo real. Obtén conteo instantáneo de palabras, caracteres con y sin espacios, y estadísticas más detalladas.",
+    
+    "enter_text": "Ingresa tu texto",
+    "text_placeholder": "Escribe o pega tu texto aquí...",
+    
+    "word_count": "Conteo de palabras",
+    "char_count_with_spaces": "Conteo de caracteres con espacios",
+    "char_count_without_spaces": "Conteo de caracteres sin espacios",
+    "line_count": "Líneas",
+    "paragraph_count": "Párrafos",
+    "sentence_count": "Oraciones",
+    "avg_word_length": "Longitud promedio de palabras",
+    
+    "footer_about": "Acerca de Este Proyecto",
+    "footer_description": "Un analizador de texto en tiempo real construido con la Plantilla de Diseño i18n. Obtén estadísticas instantáneas sobre tu texto incluyendo conteo de palabras, caracteres y más.",
+    
+    "footer_author": "Autor",
+    "footer_built_by": "Construido por Kilo Code",
+    "footer_contact": "Contacto",
+    
+    "footer_links": "Enlaces",
+    "footer_reviews": "Reseñas",
+    "footer_history": "Historial del Proyecto",
+    "footer_docs": "Documentación",
+    "footer_template": "Plantilla de Diseño",
+    
+    "footer_copyright": "© 2024 Analizador de Texto. Todos los derechos reservados.",
+    
+    "light_theme": "Tema claro",
+    "dark_theme": "Tema oscuro"
+} 

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text Analyzer Integration Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Basic Functionality</h2>
+        <p>Click the button below to test the text analyzer API:</p>
+        <button class="test-button" onclick="testBasicFunctionality()">Test Basic Functionality</button>
+        <div id="test1-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Set Text Programmatically</h2>
+        <p>Click the button to set sample text and analyze it:</p>
+        <button class="test-button" onclick="testSetText()">Set Sample Text</button>
+        <div id="test2-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Multiple Languages</h2>
+        <p>Test text in different languages:</p>
+        <button class="test-button" onclick="testEnglish()">English Text</button>
+        <button class="test-button" onclick="testSpanish()">Spanish Text</button>
+        <button class="test-button" onclick="testRussian()">Russian Text</button>
+        <div id="test3-result" class="result"></div>
+    </div>
+
+    <script>
+        // Wait for the main application to load
+        function waitForApp() {
+            return new Promise((resolve) => {
+                // Check if already available
+                if (window.TextAnalyzerApp) {
+                    resolve();
+                    return;
+                }
+                
+                // Listen for template initialization
+                const handleTemplateInit = () => {
+                    document.removeEventListener('templateInitialized', handleTemplateInit);
+                    // Wait a bit more for our app to initialize
+                    setTimeout(() => {
+                        if (window.TextAnalyzerApp) {
+                            resolve();
+                        } else {
+                            console.warn('TextAnalyzerApp still not available after template init');
+                            resolve();
+                        }
+                    }, 500);
+                };
+                
+                document.addEventListener('templateInitialized', handleTemplateInit);
+                
+                // Fallback polling
+                const checkInterval = setInterval(() => {
+                    if (window.TextAnalyzerApp) {
+                        clearInterval(checkInterval);
+                        resolve();
+                    }
+                }, 100);
+                
+                // Timeout after 15 seconds
+                setTimeout(() => {
+                    clearInterval(checkInterval);
+                    console.warn('TextAnalyzerApp not available after timeout');
+                    resolve();
+                }, 15000);
+            });
+        }
+
+        async function testBasicFunctionality() {
+            await waitForApp();
+            const resultDiv = document.getElementById('test1-result');
+            
+            if (!window.TextAnalyzerApp) {
+                resultDiv.innerHTML = '❌ TextAnalyzerApp not available';
+                return;
+            }
+            
+            try {
+                const stats = window.TextAnalyzerApp.getStatistics();
+                resultDiv.innerHTML = '✅ Basic functionality working<br>Statistics: ' + JSON.stringify(stats, null, 2);
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+
+        async function testSetText() {
+            await waitForApp();
+            const resultDiv = document.getElementById('test2-result');
+            
+            if (!window.TextAnalyzerApp) {
+                resultDiv.innerHTML = '❌ TextAnalyzerApp not available';
+                return;
+            }
+            
+            try {
+                const sampleText = "This is a sample text for testing. It contains multiple sentences and should provide good statistics for analysis.";
+                window.TextAnalyzerApp.setText(sampleText);
+                
+                // Wait a bit for analysis to complete
+                setTimeout(() => {
+                    const stats = window.TextAnalyzerApp.getStatistics();
+                    resultDiv.innerHTML = '✅ Text set successfully<br>Statistics: ' + JSON.stringify(stats, null, 2);
+                }, 100);
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+
+        async function testEnglish() {
+            await waitForApp();
+            const resultDiv = document.getElementById('test3-result');
+            
+            if (!window.TextAnalyzerApp) {
+                resultDiv.innerHTML = '❌ TextAnalyzerApp not available';
+                return;
+            }
+            
+            try {
+                const englishText = "The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English alphabet at least once.";
+                window.TextAnalyzerApp.setText(englishText);
+                
+                setTimeout(() => {
+                    const stats = window.TextAnalyzerApp.getStatistics();
+                    resultDiv.innerHTML = '✅ English text analyzed<br>Statistics: ' + JSON.stringify(stats, null, 2);
+                }, 100);
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+
+        async function testSpanish() {
+            await waitForApp();
+            const resultDiv = document.getElementById('test3-result');
+            
+            if (!window.TextAnalyzerApp) {
+                resultDiv.innerHTML = '❌ TextAnalyzerApp not available';
+                return;
+            }
+            
+            try {
+                const spanishText = "El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.";
+                window.TextAnalyzerApp.setText(spanishText);
+                
+                setTimeout(() => {
+                    const stats = window.TextAnalyzerApp.getStatistics();
+                    resultDiv.innerHTML = '✅ Spanish text analyzed<br>Statistics: ' + JSON.stringify(stats, null, 2);
+                }, 100);
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+
+        async function testRussian() {
+            await waitForApp();
+            const resultDiv = document.getElementById('test3-result');
+            
+            if (!window.TextAnalyzerApp) {
+                resultDiv.innerHTML = '❌ TextAnalyzerApp not available';
+                return;
+            }
+            
+            try {
+                const russianText = "В чащах юга жил бы цитрус? Да, но фальшивый экземпляр! Шеф взъярён тчк щипцы с эхом гудбай Жюль.";
+                window.TextAnalyzerApp.setText(russianText);
+                
+                setTimeout(() => {
+                    const stats = window.TextAnalyzerApp.getStatistics();
+                    resultDiv.innerHTML = '✅ Russian text analyzed<br>Statistics: ' + JSON.stringify(stats, null, 2);
+                }, 100);
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html> 
