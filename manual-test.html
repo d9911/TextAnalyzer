@@ -197,6 +197,15 @@
                         const analyzer = new TextAnalyzer();
                         log(logElement, '✅ TextAnalyzer instance created');
                         window.textAnalyzer = analyzer;
+                        
+                        // Wait a bit for initialization
+                        setTimeout(() => {
+                            if (analyzer.isInitialized) {
+                                log(logElement, '✅ TextAnalyzer fully initialized');
+                            } else {
+                                log(logElement, '⚠️ TextAnalyzer created but not fully initialized (no DOM elements)');
+                            }
+                        }, 500);
                     } catch (error) {
                         log(logElement, `❌ Error creating TextAnalyzer: ${error.message}`);
                     }

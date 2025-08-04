@@ -1,22 +1,30 @@
 // Enhanced Text Analyzer
 class TextAnalyzer {
     constructor() {
-        this.textarea = document.getElementById('textInput');
-        this.wordCountElement = document.getElementById('wordCount');
-        this.charCountWithSpacesElement = document.getElementById('charCountWithSpaces');
-        this.charCountWithoutSpacesElement = document.getElementById('charCountWithoutSpaces');
-        this.lineCountElement = document.getElementById('lineCount');
-        this.paragraphCountElement = document.getElementById('paragraphCount');
-        this.sentenceCountElement = document.getElementById('sentenceCount');
-        this.avgWordLengthElement = document.getElementById('avgWordLength');
+        this.textarea = null;
+        this.wordCountElement = null;
+        this.charCountWithSpacesElement = null;
+        this.charCountWithoutSpacesElement = null;
+        this.lineCountElement = null;
+        this.paragraphCountElement = null;
+        this.sentenceCountElement = null;
+        this.avgWordLengthElement = null;
         
         this.updateEvents = ['input', 'paste', 'keyup'];
         this.analysisTimeout = null;
+        this.isInitialized = false;
         
-        this.init();
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.init());
+        } else {
+            this.init();
+        }
     }
 
     analyzeText() {
+        if (!this.textarea) return;
+        
         const text = this.textarea.value;
         
         // Basic counts
@@ -131,6 +139,15 @@ class TextAnalyzer {
     }
 
     init() {
+        // Get DOM elements
+        this.getDOMElements();
+        
+        // Only proceed if we have the required elements
+        if (!this.textarea) {
+            console.warn('TextAnalyzer: Required DOM elements not found, skipping initialization');
+            return;
+        }
+        
         // Add event listeners with debouncing
         this.updateEvents.forEach(eventType => {
             this.textarea.addEventListener(eventType, () => {
@@ -143,11 +160,25 @@ class TextAnalyzer {
         
         // Handle placeholder translation
         this.updatePlaceholder();
+        
+        this.isInitialized = true;
+        console.log('TextAnalyzer initialized successfully');
+    }
+    
+    getDOMElements() {
+        this.textarea = document.getElementById('textInput');
+        this.wordCountElement = document.getElementById('wordCount');
+        this.charCountWithSpacesElement = document.getElementById('charCountWithSpaces');
+        this.charCountWithoutSpacesElement = document.getElementById('charCountWithoutSpaces');
+        this.lineCountElement = document.getElementById('lineCount');
+        this.paragraphCountElement = document.getElementById('paragraphCount');
+        this.sentenceCountElement = document.getElementById('sentenceCount');
+        this.avgWordLengthElement = document.getElementById('avgWordLength');
     }
 
     updatePlaceholder() {
         // Update placeholder text when language changes
-        if (window.i18nManager) {
+        if (window.i18nManager && this.textarea) {
             const placeholder = window.i18nManager.getTranslation('text_placeholder');
             if (placeholder) {
                 this.textarea.placeholder = placeholder;
@@ -159,9 +190,29 @@ class TextAnalyzer {
     refresh() {
         this.analyzeText();
     }
+    
+    // Public method to set text programmatically
+    setText(text) {
+        if (this.textarea) {
+            this.textarea.value = text;
+            this.analyzeText();
+        }
+    }
 
     // Public method to get current statistics
     getStatistics() {
+        if (!this.textarea) {
+            return {
+                wordCount: 0,
+                charCountWithSpaces: 0,
+                charCountWithoutSpaces: 0,
+                lineCount: 0,
+                paragraphCount: 0,
+                sentenceCount: 0,
+                avgWordLength: 0
+            };
+        }
+        
         const text = this.textarea.value;
         return {
             wordCount: this.countWords(text),

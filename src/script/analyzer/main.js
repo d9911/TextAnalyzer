@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Set up language change handler
     setupLanguageChangeHandler();
     
-    // Set up theme change handler
-    setupThemeChangeHandler();
+    // Note: Theme change handler is already set up by the template's main.js
+    // No need to duplicate the event listener setup
     
     console.log('Text Analyzer: Application initialization complete');
 });
@@ -69,7 +69,11 @@ async function waitForTemplateSystems() {
 function setupLanguageChangeHandler() {
     const languageSelect = document.getElementById('languageSelect');
     if (languageSelect) {
-        languageSelect.addEventListener('change', (e) => {
+        // Remove any existing listeners to avoid duplicates
+        const newLanguageSelect = languageSelect.cloneNode(true);
+        languageSelect.parentNode.replaceChild(newLanguageSelect, languageSelect);
+        
+        newLanguageSelect.addEventListener('change', (e) => {
             const selectedLang = e.target.value;
             if (window.i18nManager) {
                 window.i18nManager.setLanguage(selectedLang);
@@ -88,18 +92,11 @@ function setupLanguageChangeHandler() {
     }
 }
 
-// Set up theme change handler
+// Theme change handler is handled by the template's main.js
+// This function is kept for reference but not used to avoid duplicate event listeners
 function setupThemeChangeHandler() {
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            if (window.themeManager) {
-                window.themeManager.toggleTheme();
-            } else {
-                console.error('Text Analyzer: ThemeManager not available');
-            }
-        });
-    }
+    // This is handled by the template's main.js to avoid duplicate event listeners
+    console.log('Text Analyzer: Theme handler setup skipped (handled by template)');
 }
 
 // Utility function to load translations
@@ -134,12 +131,10 @@ window.TextAnalyzerApp = {
     },
     
     setText: (text) => {
-        const textarea = document.getElementById('textInput');
-        if (textarea) {
-            textarea.value = text;
-            if (window.textAnalyzer) {
-                window.textAnalyzer.analyzeText();
-            }
+        if (window.textAnalyzer) {
+            window.textAnalyzer.setText(text);
+        } else {
+            console.warn('TextAnalyzerApp: TextAnalyzer not available');
         }
     }
 }; 
