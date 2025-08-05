@@ -5,7 +5,7 @@ A real-time text analyzer built with the i18n Layout Template system. This appli
 ## Features
 
 - **Real-time Analysis**: Get instant statistics as you type
-- **Multiple Statistics**: 
+- **Multiple Statistics**:
   - Word count
   - Character count (with and without spaces)
   - Line count
@@ -127,4 +127,4 @@ Built by Kilo Code using the i18n Layout Template system.
 
 ## Contact
 
-For questions or support, contact: admin@d9911.org 
+For questions or support, contact: admin@d9911.org
