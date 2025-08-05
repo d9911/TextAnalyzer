@@ -60,7 +60,7 @@ This project is fully integrated with the `i18n-layout-template` system:
 2. **Enter text**: Type or paste text in the textarea
 3. **View statistics**: See real-time updates of various text metrics
 4. **Change language**: Use the language selector in the header
-5. **Toggle theme**: Click the theme toggle button for light/dark mode
+5. **TogT**: Click the theme toggle button for light/dark mode
 
 ## API
 
