@@ -79,17 +79,17 @@
         try {
           // Load i18n system
           log(logElement, 'Loading i18n.js...');
-          await loadScript('../i18n-layout-template/src/script/template/i18n.js');
+          await loadScript('../i18n-layout-template/src/script/core/i18n.js');
           log(logElement, '✅ i18n.js loaded');
 
           // Load theme system
           log(logElement, 'Loading theme.js...');
-          await loadScript('../i18n-layout-template/src/script/template/theme.js');
+          await loadScript('../i18n-layout-template/src/script/core/theme.js');
           log(logElement, '✅ theme.js loaded');
 
           // Load responsive system
           log(logElement, 'Loading responsive.js...');
-          await loadScript('../i18n-layout-template/src/script/template/responsive.js');
+          await loadScript('../i18n-layout-template/src/script/core/responsive.js');
           log(logElement, '✅ responsive.js loaded');
 
           // Load main template
