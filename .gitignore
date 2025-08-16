@@ -1,0 +1,34 @@
+/.vscode
+.vscode/**
+.DS_Store
+.AppleDouble
+.LSOverride
+# Thumbnails
+._*
+**/.DS_Store
+/node_modules
+/public/build
+/vendor
+dist
+build
+# dotenv
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+# Next.js
+.next
+out
+.nuxt
+dist
+# Gatsby files
+.cache/
+# User-specific stuff
+**/.idea/**
+**/Icon
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
