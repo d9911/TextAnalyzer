@@ -7,7 +7,8 @@
 !.vscode/*.code-snippets
 
 
-*/node_modules
+*/node_modules/**
+node_modules/**
 */dist/**
 */.env
 */yarn.lock
