@@ -1,5 +1,6 @@
-# Vue 3 + TypeScript + Vite
+# Project Root
 
-# api
-# backend
-
+Монорепозиторий:
+- `frontend` — Vue + Vite
+- `backend` — Fastify API
+- `api` — общие типы и контракты
