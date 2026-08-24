@@ -1,14 +1,12 @@
 /* Base style imports for TextAnalyzer */
-/* Import core styles from i18n-layout-template */
+/* Import the local copy of the i18n layout foundation. */
 
-@import url('../../../../i18n-layout-template/src/style/base/variables.css');
-@import url('../../../../i18n-layout-template/src/style/base/reset.css');
-@import url('../../../../i18n-layout-template/src/style/base/base.css');
-@import url('../../../../i18n-layout-template/src/style/base/responsive.css');
-@import url('../../../../i18n-layout-template/src/style/base/utilities.css');
+@import url('../base/variables.css');
+@import url('../base/reset.css');
+@import url('../base/base.css');
+@import url('../base/responsive.css');
 
-@import url('../../../../i18n-layout-template/src/style/components/header.css');
-@import url('../../../../i18n-layout-template/src/style/components/footer.css');
+@import url('../components/header.css');
+@import url('../components/footer.css');
 
-@import url('../../../../i18n-layout-template/src/style/themes/theme-dark-glass.css');
-@import url('../../../../i18n-layout-template/src/style/themes/pastel-breeze.css');
+/* Project-specific themes can be imported here when needed. */

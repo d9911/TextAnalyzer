@@ -1,5 +1,4 @@
-/.vscode
-.vscode/**
+/.vscode/
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -10,7 +9,7 @@
 /public/build
 /vendor
 dist
-build
+/build/
 # dotenv
 .env
 .env.development.local
@@ -26,7 +25,7 @@ dist
 .cache/
 # User-specific stuff
 **/.idea/**
-**/Icon
+Icon?
 
 ### Python ###
 __pycache__/

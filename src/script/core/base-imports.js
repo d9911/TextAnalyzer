@@ -1,23 +1,20 @@
 // Base imports for TextAnalyzer
-// Import core functionality from i18n-layout-template
+// Import the repository-local copy of the shared foundation.
 
 // Import core scripts
-import '../../../../i18n-layout-template/src/script/core/utils.js';
-import '../../../../i18n-layout-template/src/script/core/i18n.js';
-import '../../../../i18n-layout-template/src/script/core/theme.js';
-import '../../../../i18n-layout-template/src/script/core/responsive.js';
-import '../../../../i18n-layout-template/src/script/core/simple-init.js';
+import './utils.js';
+import './i18n.js';
+import './theme.js';
+import './responsive.js';
 
 // Import base styles
-import '../../../../i18n-layout-template/src/style/base/variables.css';
-import '../../../../i18n-layout-template/src/style/base/reset.css';
-import '../../../../i18n-layout-template/src/style/base/base.css';
-import '../../../../i18n-layout-template/src/style/base/responsive.css';
+import '../../style/base/variables.css';
+import '../../style/base/reset.css';
+import '../../style/base/base.css';
+import '../../style/base/responsive.css';
 
 // Import component styles
-import '../../../../i18n-layout-template/src/style/components/header.css';
-import '../../../../i18n-layout-template/src/style/components/footer.css';
+import '../../style/components/header.css';
+import '../../style/components/footer.css';
 
 // Import theme styles
-import '../../../../i18n-layout-template/src/style/themes/theme-dark-glass.css';
-import '../../../../i18n-layout-template/src/style/themes/pastel-breeze.css';
