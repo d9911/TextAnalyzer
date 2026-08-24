@@ -13,6 +13,36 @@ body {
   background-attachment: fixed;
 }
 
+/* Theme-aware scrollbars for page and nested scroll areas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-primary) var(--bg-secondary);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: var(--bg-secondary);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 32px;
+  min-height: 32px;
+  border: 2px solid var(--bg-secondary);
+  border-radius: var(--radius-full);
+  background: var(--border-primary);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+  background-clip: padding-box;
+}
+
 /* Container utilities */
 .container {
   width: 100%;
@@ -238,55 +268,10 @@ body {
   overflow-y: auto;
 }
 
-.scrollable-textarea::-webkit-scrollbar {
-  width: 8px;
-}
-
-.scrollable-textarea::-webkit-scrollbar-track {
-  background: var(--glass-bg);
-  border-radius: var(--radius-sm);
-}
-
-.scrollable-textarea::-webkit-scrollbar-thumb {
-  background: var(--glass-border);
-  border-radius: var(--radius-sm);
-  transition: background var(--transition-normal);
-}
-
-.scrollable-textarea::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
-}
-
-.scrollable-textarea::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
 .auto-scroll-textarea {
   max-height: 200px;
   overflow-y: auto;
   scroll-behavior: smooth;
-}
-
-.auto-scroll-textarea::-webkit-scrollbar {
-  width: 6px;
-}
-
-.auto-scroll-textarea::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.auto-scroll-textarea::-webkit-scrollbar-thumb {
-  background: var(--glass-border);
-  border-radius: var(--radius-sm);
-  transition: background var(--transition-normal);
-}
-
-.auto-scroll-textarea::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
-}
-
-.auto-scroll-textarea::-webkit-scrollbar-corner {
-  background: transparent;
 }
 
 .form-select {
@@ -426,4 +411,67 @@ body {
 
 .skip-link:focus {
   top: 6px;
+}
+
+/* d9911 dark UI baseline: local, dependency-free, and motion-aware. */
+html {
+  background-color: #080b12;
+  color-scheme: dark;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #080b12;
+  accent-color: #90caf9;
+}
+
+::selection {
+  background: rgba(144, 202, 249, 0.28);
+  color: #ffffff;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid #90caf9;
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #90caf9 #111722;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: #111722;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 36px;
+  min-height: 36px;
+  border: 2px solid #111722;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #90caf9, #ce93d8);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #73e8f2, #c6a0ff);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

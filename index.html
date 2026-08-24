@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="page_title">Text Analyzer</title>
+    <title data-i18n="page_title">TextAnalyzer — статистика и анализ текста</title>
     <!-- Favicon, Manifest, and Icons -->
-    <meta name="theme-color" content="#fbfbfb" />
-    <link rel="icon" href="src/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="src/img/icon-16x16.png" />
-    <link rel="manifest" href="src/manifest.json" />
-    <link rel="apple-touch-icon" href="src/img/icon-192x192.png" />
+    <meta name="theme-color" content="#080b12" />
 
     <!-- Template CSS -->
     <link rel="stylesheet" href="src/style/base/variables.css" />
@@ -33,9 +28,46 @@
     <!-- Analyzer JavaScript -->
     <script defer src="src/script/analyzer/text-analyzer.js"></script>
     <script defer src="src/script/analyzer/main.js"></script>
-  </head>
+    <meta name="description" content="Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://text-analyzer.d9911.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TextAnalyzer — статистика и анализ текста" />
+  <meta property="og:description" content="Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой." />
+  <meta property="og:url" content="https://text-analyzer.d9911.org/" />
+  <meta property="og:image" content="https://text-analyzer.d9911.org/src/img/icon-512x512.png" />
+  <meta property="og:image:alt" content="TextAnalyzer logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TextAnalyzer — статистика и анализ текста" />
+  <meta name="twitter:description" content="Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой." />
+  <meta name="twitter:image" content="https://text-analyzer.d9911.org/src/img/icon-512x512.png" />
+  <link rel="icon" href="src/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
+  <link rel="manifest" href="src/manifest.json" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TextAnalyzer",
+      "url": "https://text-analyzer.d9911.org/",
+      "description": "Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "inLanguage": [
+        "ru",
+        "en",
+        "es"
+      ],
+      "isAccessibleForFree": true
+    }
+  </script>
+</head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to text analyzer</a>
     <!-- Header Component -->
     <header class="template-header">
       <div class="header-container">
@@ -43,11 +75,12 @@
           <h1 class="logo" data-i18n="site_title">Text Analyzer</h1>
         </div>
 
-        <nav class="header-nav">
+        <nav class="header-nav" aria-label="Page controls">
           <div class="nav-controls">
             <!-- Language Switcher -->
             <div class="language-controls">
-              <select class="language-select" id="language-select">
+              <label class="sr-only" for="language-select">Interface language</label>
+              <select class="language-select" id="language-select" aria-label="Interface language">
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
@@ -64,7 +97,7 @@
     </header>
 
     <!-- Main Content Area -->
-    <main class="template-main">
+    <main class="template-main" id="main-content" tabindex="-1">
       <div class="main-container">
         <!-- Introduction Section -->
         <section class="content-section">
@@ -84,7 +117,7 @@
 
         <!-- Statistics Display -->
         <section class="analyzer-stats">
-          <div class="stats-grid">
+          <div class="stats-grid" aria-live="polite">
             <div class="stat-card">
               <div class="stat-value" id="wordCount">0</div>
               <div class="stat-label" data-i18n="word_count">Word count</div>
@@ -129,7 +162,7 @@
       <div class="footer-container">
         <div class="footer-content">
           <div class="footer-section">
-            <h4 data-i18n="footer_about">About This Project</h4>
+            <h2 data-i18n="footer_about">About This Project</h2>
             <p data-i18n="footer_description">
               A real-time text analyzer built with the i18n Layout Template. Get instant statistics about your text including word count, character count, and
               more.
@@ -137,7 +170,7 @@
           </div>
 
           <div class="footer-section">
-            <h4 data-i18n="footer_author">Author</h4>
+            <h2 data-i18n="footer_author">Author</h2>
             <p data-i18n="footer_built_by">Built by Denis Gu</p>
             <p>
               <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
@@ -145,7 +178,7 @@
           </div>
 
           <div class="footer-section">
-            <h4 data-i18n="footer_links">Links</h4>
+            <h2 data-i18n="footer_links">Links</h2>
             <ul class="footer-links">
               <li><a href="#" class="footer-link" data-i18n="footer_reviews">Reviews</a></li>
               <li><a href="#" class="footer-link" data-i18n="footer_history">Project History</a></li>
