@@ -1,0 +1,63 @@
+# TextAnalyzer
+
+[English](README.md) | Español | [Русский](README.ru.md)
+
+TextAnalyzer es un contador de texto para el navegador que actualiza las estadísticas mostradas mientras se introduce texto.
+
+## Propósito
+
+Ofrecer mediciones inmediatas y locales del texto sin un componente de análisis en el servidor.
+
+## Dirección web
+
+[analyzer.d9911.org](https://analyzer.d9911.org/)
+
+## Funciones confirmadas
+
+- Se actualiza en los eventos de entrada, pegado y liberación de tecla.
+- Cuenta palabras; caracteres con y sin espacios; líneas; párrafos; oraciones; y longitud media de las palabras.
+- Usa una región dinámica accesible para las estadísticas principales.
+- Procesa el texto introducido con JavaScript en el navegador.
+
+## Uso
+
+1. Abre la aplicación.
+2. Escribe o pega texto en el área de texto.
+3. Lee las estadísticas actualizadas automáticamente.
+
+## Inicio local
+
+Las traducciones se cargan con `fetch`; por ello, sirve el repositorio mediante HTTP:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abre [http://localhost:8000](http://localhost:8000).
+
+## Estructura
+
+- `index.html` contiene la aplicación y su interfaz semántica.
+- `src/script/analyzer/` calcula y muestra las estadísticas del texto.
+- `src/script/core/` y `src/script/template/` gestionan la localización, los temas, la adaptación y la inicialización de la interfaz.
+- `src/i18n/`, `src/style/` y `src/img/` contienen traducciones, estilos, iconos y el manifiesto.
+
+## Internacionalización y temas
+
+Las traducciones JSON en inglés, español y ruso se cargan desde `src/i18n/`; el idioma seleccionado se guarda en el almacenamiento local. El gestor de temas admite los modos claro, oscuro y del sistema, y conserva el modo elegido.
+
+## Despliegue
+
+`wrangler.jsonc` declara la aplicación `analyzer` y sirve recursos estáticos desde la raíz del repositorio (`.`).
+
+## Tecnología
+
+HTML estático, CSS y JavaScript de navegador; no hay manifiesto de paquetes en la raíz del repositorio.
+
+## Licencia
+
+Consulta [LICENSE](LICENSE) para el texto completo de la licencia y los términos específicos del proyecto.
+
+## Autor
+
+[Denis Gutsuliak](https://d9911.org/)

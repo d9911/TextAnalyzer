@@ -1,97 +1,63 @@
 # TextAnalyzer
 
-<p align="center">
-  <strong>Быстрый анализ текста прямо в браузере</strong>
-</p>
+English | [Español](README.es.md) | [Русский](README.ru.md)
 
-<p align="center">
-  <a href="https://analyzer.d9911.org/">Открыть приложение</a>
-  ·
-  <a href="https://github.com/d9911/TextAnalyzer">GitHub</a>
-</p>
+TextAnalyzer is a browser-based text counter that updates its displayed statistics as text is entered.
 
-<p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" />
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" />
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=111" />
-  <img alt="Cloudflare" src="https://img.shields.io/badge/Cloudflare-F38020?logo=cloudflare&logoColor=white" />
-  <img alt="License GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue" />
-</p>
+## Purpose
 
-TextAnalyzer — статическое веб-приложение для моментального подсчёта основных показателей текста. Оно не требует регистрации, сборки или серверной части.
+Provide immediate, local text measurements without a server-side analysis component.
 
-## Возможности
+## Web address
 
-- анализ текста в реальном времени;
-- количество слов;
-- количество символов с пробелами и без них;
-- количество строк, абзацев и предложений;
-- средняя длина слова;
-- интерфейс на русском, английском и испанском языках;
-- светлая и тёмная темы;
-- адаптивный интерфейс для компьютеров и мобильных устройств;
-- обработка введённого текста локально в браузере.
+[analyzer.d9911.org](https://analyzer.d9911.org/)
 
-## Использование
+## Confirmed features
 
-1. Откройте [analyzer.d9911.org](https://analyzer.d9911.org/).
-2. Введите или вставьте текст в поле.
-3. Статистика обновится автоматически.
+- Updates on input, paste, and keyup events.
+- Counts words; characters with and without whitespace; lines; paragraphs; sentences; and average word length.
+- Uses an accessible live region for the primary statistics.
+- Processes the entered text in browser JavaScript.
 
-## Локальный запуск
+## Use
 
-Для проекта не нужны npm-зависимости или этап сборки. Запустите любой статический HTTP-сервер из корня репозитория:
+1. Open the application.
+2. Type or paste text into the text area.
+3. Read the automatically refreshed statistics.
+
+## Local start
+
+Translations are loaded with `fetch`, so serve the repository over HTTP:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Затем откройте [http://localhost:8000](http://localhost:8000).
+Open [http://localhost:8000](http://localhost:8000).
 
-## Структура проекта
+## Structure
 
-```text
-TextAnalyzer/
-├── index.html                  # Страница приложения
-├── src/
-│   ├── i18n/                   # Переводы EN, ES и RU
-│   ├── img/                    # Иконки приложения
-│   ├── script/
-│   │   ├── analyzer/           # Подсчёт и вывод метрик
-│   │   ├── core/               # Темы, локализация и общие утилиты
-│   │   └── template/           # Инициализация интерфейса
-│   ├── style/                  # Базовые и компонентные стили
-│   ├── favicon.ico
-│   └── manifest.json
-├── resources/                  # Вспомогательные страницы и документация
-├── robots.txt
-├── sitemap.xml
-├── .assetsignore               # Состав публикуемых статических файлов
-└── wrangler.jsonc              # Конфигурация Cloudflare
-```
+- `index.html` contains the application and its semantic interface.
+- `src/script/analyzer/` calculates and displays text statistics.
+- `src/script/core/` and `src/script/template/` manage localization, themes, responsive behavior, and interface initialization.
+- `src/i18n/`, `src/style/`, and `src/img/` contain translations, styles, icons, and the manifest.
 
-## Развёртывание в Cloudflare
+## Internationalization and themes
 
-Репозиторий настроен на публикацию статических файлов через Wrangler. Для подключённой Git-сборки используются следующие параметры:
+English, Spanish, and Russian JSON translations are loaded from `src/i18n/`; the selected language is saved in local storage. The theme manager supports light, dark, and system modes and persists the selected mode.
 
-| Параметр | Значение |
-| --- | --- |
-| Production branch | `master` |
-| Root directory | `/` |
-| Build command | оставить пустым |
-| Deploy command | `npx wrangler deploy` |
+## Deployment
 
-Файл `.assetsignore` исключает документацию и служебные файлы из статических ресурсов, а `wrangler.jsonc` публикует приложение из корня репозитория.
+`wrangler.jsonc` declares the `analyzer` application and serves static assets from the repository root (`.`).
 
-## Технологии
+## Technology
 
-- семантический HTML5;
-- CSS без стороннего UI-фреймворка;
-- JavaScript без runtime-зависимостей;
-- Cloudflare Workers Static Assets.
+Static HTML, CSS, and browser JavaScript; no package manifest is present in the repository root.
 
-## Лицензия
+## License
 
-Проект распространяется по лицензии [GNU General Public License v3.0](LICENSE).
+See [LICENSE](LICENSE) for the complete license text and project-specific terms.
 
-Автор — [Denis Gutsuliak](https://d9911.org/).
+## Author
+
+[Denis Gutsuliak](https://d9911.org/)
