@@ -1,6 +1,7 @@
 {
   "name": "TextAnalyzer",
   "short_name": "TextAnalyzer",
+  "id": "/",
   "description": "Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой.",
   "start_url": "/",
   "display": "standalone",
@@ -12,19 +13,5 @@
   "icons": [
     { "src": "img/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "img/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
-  ],
-  "shortcuts": [
-    {
-      "name": "Новый документ",
-      "short_name": "Новый",
-      "description": "Создать новый документ",
-      "url": "/?action=new",
-      "icons": [
-        {
-          "src": "img/icon-96x96.png",
-          "sizes": "96x96"
-        }
-      ]
-    }
   ]
 }

@@ -76,7 +76,7 @@
           <h1 class="logo" data-i18n="site_title">Text Analyzer</h1>
         </div>
 
-        <nav class="header-nav" aria-label="Page controls">
+        <div class="header-nav" role="group" aria-label="Page controls">
           <div class="nav-controls">
             <!-- Language Switcher -->
             <div class="language-controls language-menu">
@@ -103,7 +103,7 @@
               <span class="theme-toggle__icon">🌙</span>
             </button>
           </div>
-        </nav>
+        </div>
       </div>
     </header>
 
@@ -128,42 +128,42 @@
 
         <!-- Statistics Display -->
         <section class="analyzer-stats">
-          <div class="stats-grid" aria-live="polite">
+          <dl class="stats-grid" aria-live="polite">
             <div class="stat-card">
-              <div class="stat-value" id="wordCount">0</div>
-              <div class="stat-label" data-i18n="word_count">Word count</div>
+              <dt class="stat-label" data-i18n="word_count">Word count</dt>
+              <dd class="stat-value" id="wordCount">0</dd>
             </div>
             <div class="stat-card">
-              <div class="stat-value" id="charCountWithSpaces">0</div>
-              <div class="stat-label" data-i18n="char_count_with_spaces">Character count with spaces</div>
+              <dt class="stat-label" data-i18n="char_count_with_spaces">Character count with spaces</dt>
+              <dd class="stat-value" id="charCountWithSpaces">0</dd>
             </div>
             <div class="stat-card">
-              <div class="stat-value" id="charCountWithoutSpaces">0</div>
-              <div class="stat-label" data-i18n="char_count_without_spaces">Character count without spaces</div>
+              <dt class="stat-label" data-i18n="char_count_without_spaces">Character count without spaces</dt>
+              <dd class="stat-value" id="charCountWithoutSpaces">0</dd>
             </div>
-          </div>
+          </dl>
         </section>
 
         <!-- Additional Statistics -->
         <section class="analyzer-details">
-          <div class="details-grid">
+          <dl class="details-grid">
             <div class="detail-card">
-              <div class="detail-value" id="lineCount">0</div>
-              <div class="detail-label" data-i18n="line_count">Lines</div>
+              <dt class="detail-label" data-i18n="line_count">Lines</dt>
+              <dd class="detail-value" id="lineCount">0</dd>
             </div>
             <div class="detail-card">
-              <div class="detail-value" id="paragraphCount">0</div>
-              <div class="detail-label" data-i18n="paragraph_count">Paragraphs</div>
+              <dt class="detail-label" data-i18n="paragraph_count">Paragraphs</dt>
+              <dd class="detail-value" id="paragraphCount">0</dd>
             </div>
             <div class="detail-card">
-              <div class="detail-value" id="sentenceCount">0</div>
-              <div class="detail-label" data-i18n="sentence_count">Sentences</div>
+              <dt class="detail-label" data-i18n="sentence_count">Sentences</dt>
+              <dd class="detail-value" id="sentenceCount">0</dd>
             </div>
             <div class="detail-card">
-              <div class="detail-value" id="avgWordLength">0</div>
-              <div class="detail-label" data-i18n="avg_word_length">Avg word length</div>
+              <dt class="detail-label" data-i18n="avg_word_length">Avg word length</dt>
+              <dd class="detail-value" id="avgWordLength">0</dd>
             </div>
-          </div>
+          </dl>
         </section>
       </div>
     </main>
