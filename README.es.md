@@ -1,16 +1,18 @@
 # TextAnalyzer
 
-[English](README.md) | Español | [Русский](README.ru.md)
+<img src="src/img/icon-192x192.png" alt="TextAnalyzer icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![Check](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml)
 
 TextAnalyzer es un contador de texto para el navegador que actualiza las estadísticas mostradas mientras se introduce texto.
 
-## Propósito
+**En línea:** [analyzer.d9911.org](https://analyzer.d9911.org/)
 
-Ofrecer mediciones inmediatas y locales del texto sin un componente de análisis en el servidor.
-
-## Dirección web
-
-[analyzer.d9911.org](https://analyzer.d9911.org/)
+![Interfaz de TextAnalyzer](docs/screenshot.png)
 
 ## Funciones confirmadas
 
@@ -18,12 +20,6 @@ Ofrecer mediciones inmediatas y locales del texto sin un componente de análisis
 - Cuenta palabras; caracteres con y sin espacios; líneas; párrafos; oraciones; y longitud media de las palabras.
 - Usa una región dinámica accesible para las estadísticas principales.
 - Procesa el texto introducido con JavaScript en el navegador.
-
-## Uso
-
-1. Abre la aplicación.
-2. Escribe o pega texto en el área de texto.
-3. Lee las estadísticas actualizadas automáticamente.
 
 ## Inicio local
 
@@ -54,10 +50,12 @@ Las traducciones JSON en inglés, español y ruso se cargan desde `src/i18n/`; e
 
 HTML estático, CSS y JavaScript de navegador; no hay manifiesto de paquetes en la raíz del repositorio.
 
-## Licencia
-
-Consulta [LICENSE](LICENSE) para el texto completo de la licencia y los términos específicos del proyecto.
-
 ## Autor
 
 [Denis Gutsuliak](https://d9911.org/)
+
+## Licencia
+
+Lee los términos completos en [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

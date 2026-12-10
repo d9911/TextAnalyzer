@@ -17,7 +17,7 @@
     const selected = options.find(option => option.dataset.language === languageSelect.value) || options[0];
     trigger.querySelector('.language-menu__flag').textContent = selected.dataset.code;
     trigger.querySelector('.language-menu__label').textContent = selected.children[1].textContent.trim();
-    trigger.setAttribute('aria-label', `Interface language: ${selected.children[1].textContent.trim()}`);
+    trigger.querySelector('.language-menu__sr')?.replaceChildren(`Interface language: `);
     options.forEach(option => option.setAttribute('aria-checked', String(option === selected)));
   };
 

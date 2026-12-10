@@ -1,16 +1,18 @@
 # TextAnalyzer
 
-[English](README.md) | [Español](README.es.md) | Русский
+<img src="src/img/icon-192x192.png" alt="TextAnalyzer icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![Check](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml)
 
 TextAnalyzer — браузерный счётчик текста, обновляющий отображаемую статистику при вводе текста.
 
-## Назначение
+**Онлайн:** [analyzer.d9911.org](https://analyzer.d9911.org/)
 
-Даёт мгновенные локальные измерения текста без серверного компонента анализа.
-
-## Веб-адрес
-
-[analyzer.d9911.org](https://analyzer.d9911.org/)
+![Интерфейс TextAnalyzer](docs/screenshot.png)
 
 ## Подтверждённые возможности
 
@@ -18,12 +20,6 @@ TextAnalyzer — браузерный счётчик текста, обновл�
 - Считает слова; символы с пробелами и без них; строки; абзацы; предложения; среднюю длину слова.
 - Использует доступную live-область для основной статистики.
 - Обрабатывает введённый текст JavaScript-кодом в браузере.
-
-## Использование
-
-1. Откройте приложение.
-2. Введите или вставьте текст в текстовое поле.
-3. Прочитайте автоматически обновлённую статистику.
 
 ## Локальный запуск
 
@@ -54,10 +50,12 @@ python3 -m http.server 8000
 
 Статические HTML, CSS и браузерный JavaScript; в корне репозитория нет манифеста пакетов.
 
-## Лицензия
-
-Полный текст лицензии и дополнительные условия проекта приведены в [LICENSE](LICENSE).
-
 ## Автор
 
 [Denis Gutsuliak](https://d9911.org/)
+
+## Лицензия
+
+Полные условия — в файле [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

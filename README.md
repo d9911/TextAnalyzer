@@ -1,16 +1,18 @@
 # TextAnalyzer
 
-English | [Español](README.es.md) | [Русский](README.ru.md)
+<img src="src/img/icon-192x192.png" alt="TextAnalyzer icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+[![Check](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml)
 
 TextAnalyzer is a browser-based text counter that updates its displayed statistics as text is entered.
 
-## Purpose
+**Live:** [analyzer.d9911.org](https://analyzer.d9911.org/)
 
-Provide immediate, local text measurements without a server-side analysis component.
-
-## Web address
-
-[analyzer.d9911.org](https://analyzer.d9911.org/)
+![TextAnalyzer interface](docs/screenshot.png)
 
 ## Confirmed features
 
@@ -18,12 +20,6 @@ Provide immediate, local text measurements without a server-side analysis compon
 - Counts words; characters with and without whitespace; lines; paragraphs; sentences; and average word length.
 - Uses an accessible live region for the primary statistics.
 - Processes the entered text in browser JavaScript.
-
-## Use
-
-1. Open the application.
-2. Type or paste text into the text area.
-3. Read the automatically refreshed statistics.
 
 ## Local start
 
@@ -54,10 +50,12 @@ English, Spanish, and Russian JSON translations are loaded from `src/i18n/`; the
 
 Static HTML, CSS, and browser JavaScript; no package manifest is present in the repository root.
 
-## License
-
-See [LICENSE](LICENSE) for the complete license text and project-specific terms.
-
 ## Author
 
 [Denis Gutsuliak](https://d9911.org/)
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
