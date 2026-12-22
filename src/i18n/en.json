@@ -30,7 +30,7 @@
   "footer_docs": "Documentation",
   "footer_template": "Layout Template",
 
-  "footer_copyright": "© 2024 Text Analyzer. All rights reserved.",
+  "footer_copyright": "© 2025–{year} Text Analyzer. All rights reserved.",
 
   "light_theme": "Light theme",
   "dark_theme": "Dark theme"

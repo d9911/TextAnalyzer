@@ -30,7 +30,7 @@
   "footer_docs": "Documentación",
   "footer_template": "Plantilla de Diseño",
 
-  "footer_copyright": "© 2024 Analizador de Texto. Todos los derechos reservados.",
+  "footer_copyright": "© 2025–{year} Analizador de Texto. Todos los derechos reservados.",
 
   "light_theme": "Tema claro",
   "dark_theme": "Tema oscuro"

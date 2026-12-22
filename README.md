@@ -52,7 +52,7 @@ Static HTML, CSS, and browser JavaScript; no package manifest is present in the 
 
 ## Author
 
-[Denis Gutsuliak](https://d9911.org/)
+Denis Gutsuliak ([d9911.org](https://d9911.org/)), 2025–2026.
 
 ## License
 
