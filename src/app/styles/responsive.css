@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-bottom__text {
+    font-size: 0.8125rem;
+  }
+}
+
+@media print {
+  .template-header,
+  .template-footer,
+  .intro__actions,
+  .ruler {
+    display: none;
+  }
+}

@@ -1,0 +1,87 @@
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 350;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cursor);
+  outline-offset: 3px;
+}
+
+.template-main {
+  flex: 1;
+  outline: none;
+}
+
+.sr-only,
+.language-menu__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: var(--gutter);
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.button {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--control-line);
+  border-radius: 22px;
+  background: transparent;
+  font-weight: 450;
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button--main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button--main:hover {
+  border-color: var(--ink);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .button--main {
+    forced-color-adjust: none;
+  }
+}

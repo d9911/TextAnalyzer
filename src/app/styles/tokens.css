@@ -1,0 +1,66 @@
+/* Colours, type and sizes. The figures on the page are the only thing in the accent colour. */
+:root {
+  --bg: #0b0c0f;
+  --panel: #111318;
+  --panel-raised: #191c23;
+  --line: #2b2f38;
+  --control-line: #6b7280;
+  --ink: #ecebe6;
+  --muted: #a0a5b0;
+  --accent: #a6e36e;
+  --accent-ink: #10180a;
+  --accent-soft: rgb(166 227 110 / 0.1);
+  --tick: #565c69;
+  --bar: #a6e36e;
+  --bar-alt: #55a88b;
+  --cursor: #ffffff;
+
+  --font: 'Geologica', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --page: 1360px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #eef0ea;
+  --panel: #fafbf8;
+  --panel-raised: #ffffff;
+  --line: #cdd2c5;
+  --control-line: #757d6b;
+  --ink: #15180f;
+  --muted: #555c4c;
+  --accent: #356c0c;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(53 108 12 / 0.09);
+  --tick: #99a18e;
+  --bar: #4b8a17;
+  --bar-alt: #1f7f78;
+  --cursor: #15180f;
+  color-scheme: light;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --line: var(--muted);
+    --control-line: var(--ink);
+    --tick: var(--muted);
+    --muted: var(--ink);
+  }
+}
+
+/* The canvas reads these variables, so it follows the system palette too. */
+@media (forced-colors: active) {
+  :root[data-theme] {
+    --ink: CanvasText;
+    --muted: CanvasText;
+    --line: CanvasText;
+    --control-line: ButtonText;
+    --tick: CanvasText;
+    --accent: Highlight;
+    --accent-ink: HighlightText;
+    --bar: CanvasText;
+    --bar-alt: GrayText;
+    --cursor: Highlight;
+  }
+}

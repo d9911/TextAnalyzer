@@ -1,0 +1,40 @@
+/* The figures. */
+.readout {
+  grid-area: readout;
+  align-self: center;
+}
+
+.readout__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+  gap: 1rem;
+}
+
+.readout__row dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.readout__row dd {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout__row--main {
+  display: block;
+  padding: 0 0 1rem;
+  border: 0;
+}
+
+.readout__row--main dd {
+  color: var(--accent);
+  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}

@@ -26,6 +26,7 @@ dist
 # User-specific stuff
 **/.idea/**
 Icon?
+Icon
 
 ### Python ###
 __pycache__/

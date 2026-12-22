@@ -1,0 +1,26 @@
+{
+  "name": "text-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Counts words, characters and sentences and draws the rhythm of the text.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/TextAnalyzer.git"
+  },
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/d9911/TextAnalyzer/issues"
+  },
+  "homepage": "https://analyzer.d9911.org/"
+}

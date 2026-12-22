@@ -1,54 +1,66 @@
 # TextAnalyzer
 
-<img src="src/img/icon-192x192.png" alt="TextAnalyzer icon" width="96">
+<img src="src/img/icon-192x192.png" alt="TextAnalyzer" width="96">
 
-[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+[English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+![Motion anime.js](https://img.shields.io/badge/Motion-anime.js%205-A6E36E)
 [![Check](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/TextAnalyzer/actions/workflows/check.yml)
 
-TextAnalyzer is a browser-based text counter that updates its displayed statistics as text is entered.
+Counts words, characters, and sentences as you type and draws the rhythm of the text.
 
 **Live:** [analyzer.d9911.org](https://analyzer.d9911.org/)
 
-![TextAnalyzer interface](docs/screenshot.png)
+![A sample text grows into bars; a bar selects its word](docs/demo.gif)
 
-## Confirmed features
+## Features
 
-- Updates on input, paste, and keyup events.
-- Counts words; characters with and without whitespace; lines; paragraphs; sentences; and average word length.
-- Uses an accessible live region for the primary statistics.
-- Processes the entered text in browser JavaScript.
+- Counts words, characters with and without spaces, lines, paragraphs, sentences, and average word length as you type.
+- Draws the rhythm of the text: a bar for every word, a new colour for every sentence. Pressing a bar selects the word in the text; the chart also works from the keyboard.
+- Puts the text into a measuring frame: a tick on the top ruler is one character, and two marks follow the text cursor.
+- Processes the text in the browser and does not send it anywhere.
+- Shows everything at once when the system asks for reduced motion.
 
-## Local start
+## Run locally
 
-Translations are loaded with `fetch`, so serve the repository over HTTP:
+This is a static site made of ES modules, so it needs an HTTP server; opening the file directly does not work. With Node.js 22 or later:
 
 ```bash
-python3 -m http.server 8000
+npm run dev     # Wrangler with the production headers
+npm run check   # syntax and local file references
+npm test        # domain tests
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Without Node.js, run `python3 -m http.server 8000` and open [http://localhost:8000](http://localhost:8000).
 
 ## Structure
 
-- `index.html` contains the application and its semantic interface.
-- `src/script/analyzer/` calculates and displays text statistics.
-- `src/script/core/` and `src/script/template/` manage localization, themes, responsive behavior, and interface initialization.
-- `src/i18n/`, `src/style/`, and `src/img/` contain translations, styles, icons, and the manifest.
+```text
+wrangler.jsonc   Cloudflare deployment settings
+index.html       markup and metadata
+src/             application code
+  app/           entry point that connects the features, global styles
+  features/
+    analyzer/    figures: domain → ui
+    rhythm/      word chart: domain → ui
+    stage/       rulers around the text
+    language/    language menu and translations
+    theme/       light, dark and system themes
+  shared/        motion, breakpoints
+  vendor/        anime.js 5.1.0 (MIT)
+  fonts/         Geologica, JetBrains Mono (SIL OFL 1.1)
+  img/           icons
+```
 
-## Internationalization and themes
+`domain` holds rules without browser APIs and is covered by tests. Features do not import each other; `src/app/main.js` connects them. The page loads these modules directly, without a build step.
 
-English, Spanish, and Russian JSON translations are loaded from `src/i18n/`; the selected language is saved in local storage. The theme manager supports light, dark, and system modes and persists the selected mode.
+`docs/archive/` keeps old notes and test pages that the site does not use; it is not published.
 
-## Deployment
+## Technologies
 
-`wrangler.jsonc` declares the `analyzer` application and serves static assets from the repository root (`.`).
-
-## Technology
-
-Static HTML, CSS, and browser JavaScript; no package manifest is present in the repository root.
+HTML, CSS, JavaScript, Canvas API, Web Storage API, and [anime.js](https://animejs.com/).
 
 ## Author
 

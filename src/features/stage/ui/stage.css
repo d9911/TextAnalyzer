@@ -1,0 +1,177 @@
+/* The stage: the text inside a measuring frame. One tick on the top ruler is one character. */
+.stage {
+  --text-size: 1rem;
+  --row: 1.75rem;
+  --pad: 1.5rem;
+  --ruler: 1.9rem;
+  position: relative;
+  display: grid;
+  grid-area: stage;
+  grid-template-columns: var(--ruler) minmax(0, 1fr);
+  grid-template-rows: auto var(--ruler) clamp(16rem, 100svh - 27rem, 34rem);
+  font-family: var(--mono);
+  font-size: var(--text-size);
+}
+
+.stage__label {
+  grid-column: 2;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+}
+
+.ruler {
+  position: relative;
+  overflow: hidden;
+}
+
+.ruler--columns {
+  grid-row: 2;
+  grid-column: 2;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10ch) var(--pad) 100% / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 1ch) var(--pad) 100% / 100% 6px no-repeat;
+}
+
+.ruler__number {
+  position: absolute;
+  bottom: 14px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  translate: -50% 0;
+}
+
+.ruler--rows {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+.ruler__ticks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(var(--tick) 0 1px, transparent 1px var(--row)) 100% 0 / 6px 100% no-repeat;
+  background-position-y: calc(var(--pad) + var(--row) / 2);
+}
+
+/* Marks of the text cursor on both rulers. */
+.ruler__mark {
+  position: absolute;
+  background: var(--cursor);
+  opacity: 0;
+  transition:
+    translate 0.14s ease-out,
+    opacity 0.14s;
+}
+
+.ruler--columns .ruler__mark {
+  bottom: 0;
+  left: calc(var(--pad) - 1px);
+  width: 3px;
+  height: 16px;
+  translate: var(--mark, 0) 0;
+}
+
+.ruler--rows .ruler__mark {
+  top: calc(var(--pad) + var(--row) / 2 - 1px);
+  right: 0;
+  width: 16px;
+  height: 3px;
+  translate: 0 var(--mark, 0);
+}
+
+.stage.has-cursor .ruler__mark {
+  opacity: 1;
+}
+
+.stage__pane {
+  position: relative;
+  grid-row: 3;
+  grid-column: 2;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 70%) var(--panel);
+}
+
+.stage__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stage__frame rect {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+/* Focus is shown by the frame itself, so the ruler stays readable. */
+.input-textarea:focus-visible ~ .stage__frame rect {
+  stroke: var(--cursor);
+  stroke-width: 3;
+}
+
+.input-textarea,
+.stage__mirror {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--pad);
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  font-family: var(--mono);
+  font-size: var(--text-size);
+  font-variant-ligatures: none;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--row);
+  overflow-wrap: break-word;
+  tab-size: 4;
+  white-space: pre-wrap;
+}
+
+.input-textarea {
+  overflow-y: scroll;
+  outline: none;
+  resize: none;
+  scrollbar-color: var(--tick) transparent;
+  scrollbar-width: thin;
+}
+
+.input-textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.input-textarea::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.stage__mirror {
+  height: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    grid-template-rows: auto var(--ruler) clamp(16rem, 48svh, 30rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .stage {
+    --pad: 1rem;
+    --ruler: 1.8rem;
+    margin-left: -0.5rem;
+  }
+}

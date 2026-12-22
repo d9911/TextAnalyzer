@@ -5,33 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="page_title">TextAnalyzer — статистика и анализ текста</title>
     <!-- Favicon, Manifest, and Icons -->
-    <meta name="theme-color" content="#080b12" />
+    <meta name="theme-color" content="#0b0c0f" />
 
     <!-- Template CSS -->
-    <link rel="stylesheet" href="src/style/base/variables.css" />
-    <link rel="stylesheet" href="src/style/base/reset.css" />
-    <link rel="stylesheet" href="src/style/base/base.css" />
-    <link rel="stylesheet" href="src/style/components/header.css" />
-    <link rel="stylesheet" href="src/style/components/footer.css" />
-    <link rel="stylesheet" href="src/style/base/responsive.css" />
+    <link rel="stylesheet" href="src/fonts/fonts.css" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/reset.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/header.css" />
+    <link rel="stylesheet" href="src/app/styles/footer.css" />
+    <link rel="stylesheet" href="src/app/styles/responsive.css" />
 
     <!-- Analyzer-specific CSS -->
-    <link rel="stylesheet" href="src/style/analyzer/analyzer.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/stage/ui/stage.css" />
+    <link rel="stylesheet" href="src/features/analyzer/ui/readout.css" />
+    <link rel="stylesheet" href="src/features/rhythm/ui/rhythm.css" />
 
-    <!-- Template JavaScript -->
-    <script defer src="src/script/core/utils.js"></script>
-    <script defer src="src/script/core/i18n.js"></script>
-    <script defer src="src/script/core/theme.js"></script>
-    <script defer src="src/script/core/responsive.js"></script>
-    <script defer src="src/script/core/language-menu.js"></script>
-    <script defer src="src/script/template/main.js"></script>
+    <script type="module" src="src/app/main.js"></script>
 
-    <!-- Analyzer JavaScript -->
-    <script defer src="src/script/analyzer/text-analyzer.js"></script>
-    <script defer src="src/script/analyzer/main.js"></script>
     <meta name="description" content="Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="canonical" href="https://analyzer.d9911.org/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TextAnalyzer — статистика и анализ текста" />
@@ -43,10 +38,10 @@
   <meta name="twitter:title" content="TextAnalyzer — статистика и анализ текста" />
   <meta name="twitter:description" content="Анализируйте символы, слова, строки и предложения с локализацией и визуальной статистикой." />
   <meta name="twitter:image" content="https://analyzer.d9911.org/src/img/icon-512x512.png" />
-  <link rel="icon" href="src/favicon.ico" sizes="any" />
+  <link rel="icon" href="src/img/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
-  <link rel="manifest" href="src/manifest.json" />
+  <link rel="manifest" href="src/manifest.webmanifest" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,7 +68,7 @@
     <header class="template-header">
       <div class="header-container">
         <div class="logo-section">
-          <h1 class="logo" data-i18n="site_title">Text Analyzer</h1>
+          <p class="logo" data-i18n="site_title">Text Analyzer</p>
         </div>
 
         <div class="header-nav" role="group" aria-label="Page controls">
@@ -81,7 +76,7 @@
             <!-- Language Switcher -->
             <div class="language-controls language-menu">
               <label class="sr-only" for="language-select">Interface language</label>
-              <select class="language-select language-select--native" id="language-select" aria-label="Interface language" tabindex="-1" aria-hidden="true">
+              <select class="language-select language-select--native" id="language-select" aria-label="Interface language" tabindex="-1" hidden>
                 <option value="en">English</option>
                 <option value="es">Español</option>
                 <option value="ru">Русский</option>
@@ -100,7 +95,7 @@
 
             <!-- Theme Toggle -->
             <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
-              <span class="theme-toggle__icon">🌙</span>
+              <span class="theme-toggle__icon"></span>
             </button>
           </div>
         </div>
@@ -110,60 +105,70 @@
     <!-- Main Content Area -->
     <main class="template-main" id="main-content" tabindex="-1">
       <div class="main-container">
-        <!-- Introduction Section -->
-        <section class="content-section">
-          <h2 data-i18n="app_title">Text Analyzer</h2>
+        <section class="intro">
+          <h1 data-i18n="app_title">Measure your text</h1>
           <p data-i18n="app_description">
-            Analyze your text in real-time. Get instant word count, character count with and without spaces, and more detailed statistics.
+            Words, characters, lines and sentences are counted as you type. The text stays in your browser.
           </p>
-        </section>
-
-        <!-- Text Input Area -->
-        <section class="analyzer-input">
-          <div class="input-container">
-            <label for="textInput" class="input-label" data-i18n="enter_text">Enter your text</label>
-            <textarea id="textInput" class="input-textarea" placeholder="Type or paste your text here..." data-i18n-placeholder="text_placeholder"></textarea>
+          <div class="intro__actions">
+            <button class="button button--main" id="sample-text" type="button" data-i18n="sample_button">Try a sample</button>
+            <button class="button" id="clear-text" type="button" data-i18n="clear_button" disabled>Clear</button>
           </div>
         </section>
 
-        <!-- Statistics Display -->
-        <section class="analyzer-stats">
-          <dl class="stats-grid" aria-live="polite">
-            <div class="stat-card">
-              <dt class="stat-label" data-i18n="word_count">Word count</dt>
-              <dd class="stat-value" id="wordCount">0</dd>
-            </div>
-            <div class="stat-card">
-              <dt class="stat-label" data-i18n="char_count_with_spaces">Character count with spaces</dt>
-              <dd class="stat-value" id="charCountWithSpaces">0</dd>
-            </div>
-            <div class="stat-card">
-              <dt class="stat-label" data-i18n="char_count_without_spaces">Character count without spaces</dt>
-              <dd class="stat-value" id="charCountWithoutSpaces">0</dd>
-            </div>
-          </dl>
-        </section>
+        <!-- The text in a measuring frame: a tick on the top ruler is one character -->
+        <div class="stage">
+          <label for="textInput" class="stage__label" data-i18n="enter_text">Your text</label>
+          <div class="ruler ruler--columns" aria-hidden="true"><span class="ruler__mark"></span></div>
+          <div class="ruler ruler--rows" aria-hidden="true"><span class="ruler__ticks"></span><span class="ruler__mark"></span></div>
+          <div class="stage__pane">
+            <div class="stage__mirror" aria-hidden="true"></div>
+            <textarea id="textInput" class="input-textarea" placeholder="Type or paste your text here..." data-i18n-placeholder="text_placeholder"></textarea>
+            <svg class="stage__frame" aria-hidden="true"><rect rx="20" /></svg>
+          </div>
+        </div>
 
-        <!-- Additional Statistics -->
-        <section class="analyzer-details">
-          <dl class="details-grid">
-            <div class="detail-card">
-              <dt class="detail-label" data-i18n="line_count">Lines</dt>
-              <dd class="detail-value" id="lineCount">0</dd>
-            </div>
-            <div class="detail-card">
-              <dt class="detail-label" data-i18n="paragraph_count">Paragraphs</dt>
-              <dd class="detail-value" id="paragraphCount">0</dd>
-            </div>
-            <div class="detail-card">
-              <dt class="detail-label" data-i18n="sentence_count">Sentences</dt>
-              <dd class="detail-value" id="sentenceCount">0</dd>
-            </div>
-            <div class="detail-card">
-              <dt class="detail-label" data-i18n="avg_word_length">Avg word length</dt>
-              <dd class="detail-value" id="avgWordLength">0</dd>
-            </div>
-          </dl>
+        <dl class="readout">
+          <div class="readout__row readout__row--main">
+            <dt data-i18n="word_count">Words</dt>
+            <dd id="wordCount">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="char_count_with_spaces">Characters with spaces</dt>
+            <dd id="charCountWithSpaces">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="char_count_without_spaces">Characters without spaces</dt>
+            <dd id="charCountWithoutSpaces">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="sentence_count">Sentences</dt>
+            <dd id="sentenceCount">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="paragraph_count">Paragraphs</dt>
+            <dd id="paragraphCount">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="line_count">Lines</dt>
+            <dd id="lineCount">0</dd>
+          </div>
+          <div class="readout__row">
+            <dt data-i18n="avg_word_length">Average word length</dt>
+            <dd id="avgWordLength">0</dd>
+          </div>
+        </dl>
+        <p class="sr-only" id="summary" role="status"></p>
+
+        <section class="rhythm" aria-labelledby="rhythm-title">
+          <div class="rhythm__head">
+            <h2 id="rhythm-title" data-i18n="rhythm_title">Rhythm of the text</h2>
+            <output class="rhythm__word" id="rhythm-word" aria-live="off"></output>
+          </div>
+          <div class="rhythm__chart" id="rhythm-chart" role="slider" tabindex="0" aria-labelledby="rhythm-title" aria-describedby="rhythm-note" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <p class="rhythm__note" id="rhythm-note" data-i18n="rhythm_empty">Every word of your text will appear here as a bar.</p>
         </section>
       </div>
     </main>
@@ -171,37 +176,21 @@
     <!-- Footer Component -->
     <footer class="template-footer">
       <div class="footer-container">
-        <div class="footer-content">
-          <div class="footer-section">
-            <h2 data-i18n="footer_about">About This Project</h2>
-            <p data-i18n="footer_description">
-              A real-time text analyzer built with the i18n Layout Template. Get instant statistics about your text including word count, character count, and
-              more.
-            </p>
-          </div>
-
-          <div class="footer-section">
-            <h2 data-i18n="footer_author">Author</h2>
-            <p data-i18n="footer_built_by">Built by Denis Gu</p>
-            <p>
-              <a href="mailto:admin@d9911.org" class="footer-link" data-i18n="footer_contact">Contact</a>
-            </p>
-          </div>
-
-          <div class="footer-section">
-            <h2 data-i18n="footer_links">Links</h2>
-            <ul class="footer-links">
-              <li><a href="#" class="footer-link" data-i18n="footer_reviews">Reviews</a></li>
-              <li><a href="#" class="footer-link" data-i18n="footer_history">Project History</a></li>
-              <li><a href="#" class="footer-link" data-i18n="footer_docs">Documentation</a></li>
-              <li><a href="#" class="footer-link" data-i18n="footer_template">Layout Template</a></li>
-            </ul>
-          </div>
-        </div>
+        <nav aria-label="Project links" data-i18n-label="footer_nav">
+          <ul class="footer-links">
+            <li><a href="https://github.com/d9911/TextAnalyzer/issues" class="footer-link" data-i18n="footer_reviews">Feedback</a></li>
+            <li><a href="https://github.com/d9911/TextAnalyzer/commits/master" class="footer-link" data-i18n="footer_history">Project History</a></li>
+            <li><a href="https://github.com/d9911/TextAnalyzer#readme" class="footer-link" data-i18n="footer_docs">Documentation</a></li>
+            <li><a href="https://layout-template.d9911.org/" class="footer-link" data-i18n="footer_template">Layout Template</a></li>
+          </ul>
+        </nav>
 
         <div class="footer-bottom">
           <p class="footer-bottom__text" data-i18n="footer_copyright">© 2025–2026 Text Analyzer. All rights reserved.</p>
-          <img class="footer-bottom__mark" src="src/img/icon-48x48.png" width="24" height="24" alt="" />
+          <div class="design-prompt">
+            <div class="design-spot" data-design-spot aria-hidden="true"><img src="src/img/icon-48x48.png" width="24" height="24" alt="" draggable="false" /></div>
+            <p class="design-prompt__status" data-design-status role="status"></p>
+          </div>
           <a class="footer-link footer-bottom__author" href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
         </div>
       </div>
