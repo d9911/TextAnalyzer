@@ -5,6 +5,7 @@ import '../shared/responsive.js';
 import './layout-template.js';
 import { TextAnalyzer } from '../features/analyzer/index.js';
 import { createDesignPrompt } from '../features/design-prompt/index.js';
+import { createLetterField } from '../features/letters/index.js';
 import { createRhythm } from '../features/rhythm/index.js';
 import { createStage } from '../features/stage/index.js';
 import { count, loadMotion, morph, playIntro } from '../shared/motion.js';
@@ -19,7 +20,11 @@ const textarea = byId('textInput');
 const summary = byId('summary');
 const clearButton = byId('clear-text');
 
-createStage({ stage: document.querySelector('.stage'), textarea });
+const stage = createStage({ stage: document.querySelector('.stage'), textarea });
+const letters = createLetterField({
+  quiet: document.querySelectorAll('.logo, .nav-controls, .intro, .stage, .readout, .rhythm, .footer-links, .footer-bottom'),
+});
+textarea.addEventListener('input', () => letters.ping(stage.cursorPoint()));
 
 const rhythm = createRhythm({
   chart: byId('rhythm-chart'),
@@ -38,6 +43,7 @@ let announceTimer;
 
 document.addEventListener('textAnalyzed', ({ detail }) => {
   rhythm.setText(textarea.value);
+  letters.setText(textarea.value);
   clearButton.disabled = !textarea.value;
   for (const id of FIGURES) {
     if (detail[id] !== previous[id]) count(byId(id), previous[id] ?? 0, detail[id]);
@@ -64,7 +70,10 @@ byId('sample-text').addEventListener('click', () => replaceText(translate('sampl
 clearButton.addEventListener('click', () => replaceText(''));
 
 document.addEventListener('languageChanged', () => rhythm.refresh());
-document.addEventListener('themeChanged', () => rhythm.refresh());
+document.addEventListener('themeChanged', () => {
+  rhythm.refresh();
+  letters.refresh();
+});
 matchMedia('(forced-colors: active)').addEventListener('change', () => rhythm.refresh());
 
 createDesignPrompt({ translate });

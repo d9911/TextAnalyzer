@@ -49,4 +49,16 @@ export function createStage({ stage, textarea }) {
     markCursor();
   }).observe(columns);
   document.fonts.ready.then(numberColumns);
+
+  return {
+    /** Place of the text cursor in the window; the middle of the field when it is out of sight. */
+    cursorPoint() {
+      markCursor();
+      const { left, top, width, height } = textarea.getBoundingClientRect();
+      const x = cursor.offsetLeft;
+      const y = cursor.offsetTop + cursorRow() / 2 - textarea.scrollTop;
+      const isSeen = stage.classList.contains('has-cursor') && y >= 0 && y <= height;
+      return isSeen ? { x: left + x, y: top + y } : { x: left + width / 2, y: top + height / 2 };
+    },
+  };
 }

@@ -10,6 +10,8 @@
 /vendor
 dist
 /build/
+# Local Wrangler cache
+.wrangler/
 # dotenv
 .env
 .env.development.local

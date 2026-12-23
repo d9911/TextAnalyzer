@@ -14,6 +14,7 @@
   --bar: #a6e36e;
   --bar-alt: #55a88b;
   --cursor: #ffffff;
+  --letters: 1.5; /* strength of the background */
 
   --font: 'Geologica', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -37,6 +38,7 @@
   --bar: #4b8a17;
   --bar-alt: #1f7f78;
   --cursor: #15180f;
+  --letters: 1.15;
   color-scheme: light;
 }
 

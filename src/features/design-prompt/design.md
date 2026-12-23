@@ -4,7 +4,7 @@ Apply this design to the interface I describe next. If I have not described one 
 
 ## Idea
 
-The object of the page stands in a measuring frame on a dark bench. Every mark around it measures something: a tick on the top ruler is one character, a tick on the left ruler is one line, a bar in the chart is one word. If a line measures nothing, remove it.
+The object of the page stands in a measuring frame on a dark bench. Every mark around it measures something: a tick on the top ruler is one character, a tick on the left ruler is one line, a bar in the chart is one word. The background is measured too: it is made of the letters of the text itself. If a line measures nothing, remove it.
 
 ## Tokens
 
@@ -24,6 +24,7 @@ The object of the page stands in a measuring frame on a dark bench. Every mark a
   --bar: #a6e36e;
   --bar-alt: #55a88b;
   --cursor: #ffffff;
+  --letters: 1.5;
   color-scheme: dark;
 }
 
@@ -42,6 +43,7 @@ The object of the page stands in a measuring frame on a dark bench. Every mark a
   --bar: #4b8a17;
   --bar-alt: #1f7f78;
   --cursor: #15180f;
+  --letters: 1.15;
   color-scheme: light;
 }
 ```
@@ -68,11 +70,20 @@ The accent belongs to the frame, the main figure, the chart and one main button.
 - Chart: 14px per bar at most, narrower when there are many; two colours alternate by sentence; an empty place separates paragraphs. It works as a slider from the keyboard.
 - Buttons: 44px high, fully round, 1px outline; one of them is filled.
 
+## Background
+
+A WebGL shader without libraries, fixed behind the page. A grid of 16 × 28px cells holds the text of the user, one JetBrains Mono character of 17px in a cell; a space is an empty cell and the text repeats until the window is full. `--bar` and `--bar-alt` alternate by sentence, a frequent letter is brighter than a rare one. `--letters` is the strength of the whole field.
+
+- Two slow crossing waves light the letters: opacity about 5–10% at rest and up to 44% on a crest, times `--letters`.
+- Typing sends a circle from the text cursor at 520px per second; it fades in 2.2s.
+- Under every block of content the letters drop to 11% of their strength and come back over 64px.
+- At most 24 frames per second, fewer pixels on a slow device, a stop in a hidden tab. A still picture with reduced motion; hidden in forced colours, with more contrast and in print.
+
 ## Motion (anime.js v4 or later)
 
 - Once on load: the frame draws itself in 1.1s and the letters of the title rise with an 18ms stagger.
 - After an action: bars grow with a small overshoot, big changes of a figure run for 0.7s.
-- Nothing loops. The finished state is in the HTML, so with `prefers-reduced-motion` or without the library everything is in place at once.
+- Only the background moves by itself. The finished state is in the HTML, so with `prefers-reduced-motion` or without the library everything is in place at once.
 
 ## Accessibility
 
